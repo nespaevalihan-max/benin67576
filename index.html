@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinWin Prédicteur IA - Dépôt</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="loading" class="loading-screen">
+    <p>Chargement... Veuillez patienter pendant que nous préparons votre expérience.</p>
+  </div>
+
+  <div id="mainContent" class="hidden-screen">
+    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-green-400">WinWin Prédicteur IA - Yao</h1>
+      <nav class="space-x-4">
+        <a href="#how" class="hover:text-green-400">Comment ça marche</a>
+        <a href="#games" class="hover:text-green-400">Jeux</a>
+        <a href="#start" class="hover:text-green-400">Commencer</a>
+      </nav>
+    </header>
+
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">Gagnez de l'argent grâce aux prédictions IA</h2>
+      <p class="max-w-xl mb-8 text-gray-300">Rejoignez des milliers de personnes au Cameroun, au Congo et au Sénégal qui utilisent notre IA intelligente pour gagner aux jeux comme Aviator, Mines et Penalty. 🎯 Précision de 98%, prédictions en temps réel et retraits rapides garantis !</p>
+      
+      <input id="userId" type="text" placeholder="Entrez votre ID WinWin" class="bg-gray-700 text-white p-3 rounded-md mb-4" />
+      <button id="connectButton" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-xl text-lg transition">Connecter mon compte</button>
+
+      <div id="connectingBox" class="hidden bg-black p-6 rounded-xl max-w-md mx-auto mt-6 text-green-400 font-mono text-left">
+        <p>[INFO] Connexion au serveur IA...</p>
+        <p>[INFO] Attribution du port sécurisé...</p>
+        <p>[INFO] Authentification de l'ID...</p>
+        <p>[INFO] Synchronisation des données de jeu...</p>
+        <p>[INFO] Chargement du module de prédiction...</p>
+        <p id="finalStatus" class="font-bold mt-2"></p>
+      </div>
+
+      <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6">
+        <p>ID Compte : <span id="accountIdDisplay">1234567890</span> connecté avec succès ✅</p>
+        <p>Statut : Actif | Précision 100% | IA en cours d’analyse</p>
+        <button id="getSignalButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition mt-4">Obtenir le signal</button>
+      </div>
+
+      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
+        <h2 class="text-xl font-bold mb-2">⚠️ Dépôt requis</h2>
+        <p class="mb-2">Vous n’avez pas encore effectué de dépôt.</p>
+        <p class="mb-4 font-semibold">Veuillez déposer <span class="underline">au moins 4000 XOF</span> sur votre compte WinWin pour débloquer l’accès aux signaux IA.</p>
+        <p class="text-yellow-200 text-sm mb-2">🎁 Bonus : <strong>100$</strong></p>
+        <p class="text-yellow-200 text-sm mb-2">💳 Code promotionnel : <strong>AZM55</strong></p>
+        <a href="https://refpa69905.com/L?tag=d_4590369m_64381c_azi&site=4590369&ad=64381&r=registration?bonus=casino" target="_blank" id="depositButton" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">Faire un dépôt maintenant</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden-screen');
+        document.getElementById('mainContent').classList.remove('hidden-screen');
+      }, 2000);
+    });
+
+    const connectButton = document.getElementById('connectButton');
+    const connectingBox = document.getElementById('connectingBox');
+    const connectionSuccess = document.getElementById('connectionSuccess');
+    const errorBox = document.getElementById('errorBox');
+
+    connectButton.addEventListener('click', () => {
+      connectingBox.classList.remove('hidden');
+      setTimeout(() => {
+        connectingBox.classList.add('hidden');
+        errorBox.classList.remove('hidden'); // Simulation: absence de dépôt
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
